@@ -10,7 +10,7 @@ A full-stack TypeScript application for managing class presentations with real-t
 - **Real-time Event Management**: Create, update, and delete class schedules
 - **Instructor & Room Management**: Comprehensive resource allocation
 - **Time Slot Management**: Multiple time slots per recurring pattern
-- **Conflict Detection**: Automatic scheduling conflict prevention
+- **Conflict Detection (not finished)**: The check runs on save but only writes a log line; double bookings are still accepted
 
 ### Recurring Schedule Patterns
 1. **Daily**: Repeat every N days with custom time slots
@@ -23,12 +23,12 @@ A full-stack TypeScript application for managing class presentations with real-t
 - **Modern Interface**: Clean, intuitive calendar interface
 - **Real-time Updates**: React Query for efficient data fetching
 - **Form Validation**: Comprehensive input validation
-- **File Upload Support**: Attachment handling for class materials
+- **File Upload Support**: Attachment handling for class materials (create an `uploads/` folder in `backend/` first)
 
 ## Tech Stack
 
 **Frontend:**
-- React 19 + TypeScript
+- React 18 + TypeScript
 - Vite for fast development
 - React Query for state management
 - Modern ES modules
@@ -49,7 +49,7 @@ A full-stack TypeScript application for managing class presentations with real-t
 ## Quick Start
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 24 (see `.nvmrc`)
 - MongoDB (or use Docker)
 
 ### Installation
@@ -62,12 +62,14 @@ npm run install:all
 npm run dev
 ```
 
-This starts both frontend (http://localhost:5173) and backend (http://localhost:5000) simultaneously.
+This starts both frontend (http://localhost:8080) and backend (http://localhost:5000) simultaneously.
 
 ### Docker Development
 ```bash
-docker-compose up
+docker compose up
 ```
+
+This starts MongoDB, the backend on port 5000 and the frontend on port 8080.
 
 ## Project Structure
 ```
@@ -92,9 +94,10 @@ classpresentation/
 │   │   │       ├── schedule.controller.ts
 │   │   │       ├── schedule.routes.ts
 │   │   │       ├── recurrence.engine.ts  # Core recurring logic
-│   │   │       └── conflict.engine.ts    # Conflict detection
+│   │   │       └── conflict.engine.ts    # Conflict check (placeholder)
 │   │   ├── middlewares/         # Express middlewares
 │   │   └── utils/               # Utility functions
+├── create-class-schedule/       # Earlier Next.js version of the scheduling screen (sample data)
 ├── docker-compose.yml           # Multi-service setup
 └── package.json                 # Root scripts
 ```
@@ -104,7 +107,6 @@ classpresentation/
 ### Schedule Management
 - `POST /api/schedules` - Create new schedule rule
 - `GET /api/schedules` - Get all schedule rules (paginated)
-- `GET /api/schedules/:id` - Get single schedule rule
 - `PUT /api/schedules/:id` - Update schedule rule
 - `DELETE /api/schedules/:id` - Delete schedule rule
 
@@ -126,7 +128,7 @@ npm run dev
 ```
 
 ### 2. Access the Frontend
-Open http://localhost:5173 in your browser
+Open http://localhost:8080 in your browser
 
 ### 3. Test Calendar Views
 - **Daily View**: Click on any date to see daily events
@@ -194,7 +196,7 @@ NODE_ENV=development
 
 ## Database Seeding
 
-Populate with sample data:
+Populate with sample data. **This deletes the existing schedules, instructors and rooms first.**
 ```bash
 cd backend && npm run seed
 ```
@@ -202,7 +204,7 @@ cd backend && npm run seed
 This creates:
 - 50 instructors with specializations
 - 25 diverse rooms with equipment
-- 180+ schedule rules with various recurring patterns
+- 180+ schedule rules with various recurring patterns, all dated 2024
 
 ## Recent Fixes
 
